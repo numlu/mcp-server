@@ -21,10 +21,11 @@ function preset(text) {
 }
 function compare(left,right,metadata=[]){
   const a=preset(left),b=preset(right),deps=new Map(),lines=[];
+  const checks=[];
   for(const text of metadata){
-    const id=text.match(/^\s*id\s*=([^\r\n]+)/im)?.[1].trim();
+    const id=text.match(/^\s*id[ \t]*=([^\r\n]+)/im)?.[1].trim();
     if(!id || deps.has(id)) throw Error('Missing or duplicate mod.info ID. Select one build per mod.');
-    const needs=[...text.matchAll(/^\s*require\s*=([^\r\n]*)/gim)].flatMap(m=>m[1].split(/[,;]/).map(s=>s.trim()).filter(Boolean));
+    const needs=[...text.matchAll(/^\s*require[ \t]*=([^\r\n]*)/gim)].flatMap(m=>m[1].split(/[,;]/).map(s=>s.trim()).filter(Boolean));
     deps.set(id,needs);
   }
   for(const [label,config] of [['Reference',a],['Friend',b]]){
@@ -33,8 +34,8 @@ function compare(left,right,metadata=[]){
     if(!mods) continue;
     const active=new Set(mods);
     for(const id of mods) for(const dep of deps.get(id)||[]){
-      if(!active.has(dep)) lines.push(label+' · '+id+' requires '+dep+' which is absent from Mods');
-      else if(mods.indexOf(dep)>mods.indexOf(id)) lines.push(label+' · check order of '+dep+' before '+id);
+      if(!active.has(dep)) checks.push(label+' · '+id+' requires '+dep+' which is absent from Mods');
+      else if(mods.indexOf(dep)>mods.indexOf(id)) checks.push(label+' · check order of '+dep+' before '+id);
     }
     lines.push(label+' · dependencies unknown for '+mods.filter(id=>!deps.has(id)).length+' of '+mods.length+' mod IDs');
   }
@@ -42,13 +43,16 @@ function compare(left,right,metadata=[]){
     const x=a.values[key.toLowerCase()],y=b.values[key.toLowerCase()];
     if(!x||!y){ lines.push(key+' · cannot compare, line omitted on '+(!x&&!y?'both sides':!x?'reference':'friend'));continue; }
     const l=new Set(x),r=new Set(y),missing=x.filter(v=>!r.has(v)),extra=y.filter(v=>!l.has(v));
-    if(missing.length) lines.push(key+' · missing on friend: '+missing.join(';'));
-    if(extra.length) lines.push(key+' · only on friend: '+extra.join(';'));
+    if(missing.length) checks.push(key+' · missing on friend: '+missing.join(';'));
+    if(extra.length) checks.push(key+' · only on friend: '+extra.join(';'));
     const u=x.filter(v=>r.has(v)),v=y.filter(v=>l.has(v)),i=u.findIndex((id,j)=>id!==v[j]);
-    if(i>=0) lines.push(key+' · first order difference among shared entries at '+(i+1)+': '+u[i]+' vs '+v[i]);
+    if(i>=0) checks.push(key+' · first order difference among shared entries at '+(i+1)+': '+u[i]+' vs '+v[i]);
     else if(!missing.length&&!extra.length) lines.push(key+' · same '+x.length+' unique entries in order');
   }
-  return lines.concat('Matching lists cannot verify installed versions, build compatibility or whether a world will load.').join('\n');
+  if(checks.length){
+    checks.push('Check the first difference against the server preset. Test changes on a copy, keeping Workshop IDs separate from mod names.','');
+  }
+  return checks.concat(lines,'Matching lists cannot verify installed versions, build compatibility or whether a world will load.').join('\n');
 }
 if(typeof module!=='undefined'){
   module.exports={compare};
