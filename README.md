@@ -20,6 +20,12 @@ claude mcp add --transport http supercraft https://claws.supercraft.host/mcp
 codex mcp add supercraft --url https://claws.supercraft.host/mcp
 ```
 
+For Gemini CLI, install the extension from this repository. It registers the same remote server and keeps tool confirmations enabled.
+
+```sh
+gemini extensions install https://github.com/supercraft-host/mcp-server
+```
+
 Start a new chat and ask “Which games does Supercraft host?” The assistant can use `list_games` without signing in. The endpoint accepts MCP requests over HTTP POST. Opening it as an ordinary web page can return HTTP 405.
 
 ## Plan a game night

@@ -1,0 +1,11 @@
+{
+  "name": "supercraft-game-servers",
+  "version": "1.0.0",
+  "description": "Compare game hosting plans and manage your Supercraft servers from Gemini CLI.",
+  "mcpServers": {
+    "supercraft": {
+      "httpUrl": "https://claws.supercraft.host/mcp",
+      "trust": false
+    }
+  }
+}
