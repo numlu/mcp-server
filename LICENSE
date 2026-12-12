@@ -1,0 +1,12 @@
+Supercraft Game Tools — license scope
+
+The MIT No Attribution license (MIT-0) applies exclusively to the four files
+listed below. The full terms are in LICENSE.txt in each skill directory.
+
+game-tools/skills/pz-mod-doctor/SKILL.md
+game-tools/skills/pz-mod-doctor/scripts/check.cjs
+game-tools/skills/palworld-world-rescue/SKILL.md
+game-tools/skills/palworld-world-rescue/scripts/check.cjs
+
+This grant excludes all other files, branding, service endpoints and the
+hosting backend.

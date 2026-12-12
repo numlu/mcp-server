@@ -58,6 +58,20 @@ For integrations using REST, see the [API guide](https://claws.supercraft.host/d
 
 The separate `game-tools/` package works without a hosting account. [Download the offline HTML](https://tools.supercraft.host/game-tools/offline) and open it in your browser or use Node 18 or newer with copies of your local files.
 
+The Claude Code and Cursor plugin manifests in this repository load just the two game diagnostics. They do not connect to your hosting account. In Claude Code 2.1.275 or later, install from the Supercraft marketplace.
+
+```text
+/plugin install supercraft-game-tools --marketplace numlu/mcp-server
+```
+
+To try it for one session, open a copy of the repository in a terminal and run this command.
+
+```sh
+claude --plugin-dir .
+```
+
+Ask “Compare the WorkshopItems, Mods and Map lines in reference.ini and friend.ini. What’s missing on the friend’s side?” For Palworld, work on a copy of the save folder and ask “Does this folder contain an empty Level.sav or a world without player files?” Keep the original save untouched.
+
 With the Skills CLI, choose which diagnostic to install and which agent to use. Check the [skill scripts](game-tools/skills) first.
 
 ```sh

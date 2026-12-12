@@ -1,0 +1,11 @@
+{
+  "name": "supercraft-game-tools",
+  "version": "0.1.1",
+  "description": "Compare Project Zomboid mod presets and inspect a copied Palworld save for missing world or player files.",
+  "author": {
+    "name": "Supercraft"
+  },
+  "homepage": "https://tools.supercraft.host/game-tools",
+  "repository": "https://github.com/numlu/mcp-server",
+  "skills": "./game-tools/skills/"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "supercraft",
+  "owner": {"name": "Supercraft"},
+  "metadata": {"description": "Local diagnostics for multiplayer server administrators."},
+  "plugins": [
+    {
+      "name": "supercraft-game-tools",
+      "source": "./",
+      "description": "Check Project Zomboid mod presets or a copied Palworld world locally."
+    }
+  ]
+}
