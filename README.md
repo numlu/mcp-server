@@ -51,3 +51,24 @@ The default connection can read private server data and start, stop or restart a
 Keep checkout links, sign-in links, passwords and logs private. Use a trusted client and a private conversation. Review the [privacy policy](https://supercraft.host/privacy-policy/) before connecting.
 
 For integrations using REST, see the [API guide](https://claws.supercraft.host/documentation-for-agents/getting-started.md).
+
+## Local game diagnostics
+
+The separate `game-tools/` package works without a hosting account. Open the offline HTML in your browser or use Node 18 or newer with copies of your local files.
+
+```sh
+python3 preview.py /tmp
+node game-tools/skills/pz-mod-doctor/scripts/check.cjs server.ini friend.ini
+node game-tools/skills/palworld-world-rescue/scripts/check.cjs /path/to/WorldCopy
+node --test tests/game-tools.test.cjs
+```
+
+Open `/tmp/supercraft-game-tools.html` to try the example, compare two presets, add the matching build’s mod.info files or select a copied world folder. The browser never sends the files. A matching save length does not prove a world can load. Never overwrite your only copy.
+
+For a **public** Steam Workshop collection, the optional separate command sends just the collection ID to Steam and compares returned Workshop keys locally. No mod IDs or dependencies are guessed from collection order.
+
+```sh
+node collection.cjs 3725160942 server.ini
+```
+
+The generated skills ZIP excludes the Steam adapter, hosting endpoint, credentials, purchasing tools and this README.

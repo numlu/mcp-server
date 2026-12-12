@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "supercraft-game-tools",
+  "version": "0.1.0",
+  "description": "Compare Project Zomboid mod lists and check Palworld world saves and backup candidates locally."
+}
