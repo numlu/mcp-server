@@ -1,6 +1,7 @@
 ---
 name: palworld-world-rescue
 description: Check a local Palworld save or backup folder for incomplete Level.sav containers and missing character data after an update or a new-character prompt.
+license: MIT-0
 ---
 
 If a returning player sees character creation, ask them to disconnect without creating a character. Preserve the entire save tree before further writes. Work on a copy made with the game or server stopped. Never request an upload of a world, account identifiers or passwords.
