@@ -2,6 +2,8 @@
 
 Connect an assistant to [Supercraft](https://supercraft.host/ai/) to compare hosting plans, check if your server is running or investigate why your friends cannot join. This repository contains the registry manifest and setup guide for the hosted service.
 
+[Compare Project Zomboid mods](https://tools.supercraft.host/game-tools#zomboid) · [Check a Palworld backup](https://tools.supercraft.host/game-tools#palworld) · [Download the offline skills](https://tools.supercraft.host/game-tools/skills.zip)
+
 ## Connect
 
 Add **Supercraft** as a remote MCP server in a client that supports Streamable HTTP and sessions. Paste this URL into the connector field.
@@ -23,7 +25,7 @@ codex mcp add supercraft --url https://claws.supercraft.host/mcp
 For Gemini CLI, install the extension from this repository. It registers the same remote server and keeps tool confirmations enabled.
 
 ```sh
-gemini extensions install https://github.com/supercraft-host/mcp-server
+gemini extensions install https://github.com/numlu/mcp-server
 ```
 
 Start a new chat and ask “Which games does Supercraft host?” The assistant can use `list_games` without signing in. The endpoint accepts MCP requests over HTTP POST. Opening it as an ordinary web page can return HTTP 405.
@@ -54,7 +56,7 @@ For integrations using REST, see the [API guide](https://claws.supercraft.host/d
 
 ## Local game diagnostics
 
-The separate `game-tools/` package works without a hosting account. Open the offline HTML in your browser or use Node 18 or newer with copies of your local files.
+The separate `game-tools/` package works without a hosting account. [Download the offline HTML](https://tools.supercraft.host/game-tools/offline) and open it in your browser or use Node 18 or newer with copies of your local files.
 
 ```sh
 python3 preview.py /tmp
