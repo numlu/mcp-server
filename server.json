@@ -4,11 +4,15 @@
   "title": "Supercraft Game Servers",
   "description": "Compare Palworld and Project Zomboid hosting plans, check server status and read game logs.",
   "websiteUrl": "https://supercraft.host/ai/",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://claws.supercraft.host/mcp"
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/numlu/mcp-server",
+    "source": "github"
+  }
 }

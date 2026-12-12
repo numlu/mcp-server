@@ -1,6 +1,6 @@
 {
   "name": "supercraft-game-servers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compare game hosting plans and manage your Supercraft servers from Gemini CLI.",
   "mcpServers": {
     "supercraft": {

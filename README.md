@@ -58,6 +58,15 @@ For integrations using REST, see the [API guide](https://claws.supercraft.host/d
 
 The separate `game-tools/` package works without a hosting account. [Download the offline HTML](https://tools.supercraft.host/game-tools/offline) and open it in your browser or use Node 18 or newer with copies of your local files.
 
+With the Skills CLI, choose which diagnostic to install and which agent to use. Check the [skill scripts](game-tools/skills) first.
+
+```sh
+npx skills add numlu/mcp-server --skill pz-mod-doctor
+npx skills add numlu/mcp-server --skill palworld-world-rescue
+```
+
+To run the same checks from a local checkout, use the commands below.
+
 ```sh
 python3 preview.py /tmp
 node game-tools/skills/pz-mod-doctor/scripts/check.cjs server.ini friend.ini
